@@ -1,3 +1,7 @@
+---
+canonical_link: "https://medium.com/p/22ea5ed0d8f6"
+---
+
 # Pooling Data from Multiple Sources for Time Series Modeling Why Pool Data?
 
 ### Pooling Data from Multiple Sources for Time Series Modeling 
@@ -54,4 +58,4 @@ Pooling is beneficial when:\ ✅ There are many independent but related time ser
 
 However, it may not be ideal when:\ ❌ Local variations matter (e.g., unique machine failure modes).\ ❌ The series belong to different distributions and cannot be meaningfully averaged.
 
-In later chapters, we will explore hierarchical modeling and transfer learning, which allow pooled models to retain both global structure and local deviations. [View original.](https://medium.com/p/22ea5ed0d8f6)
+In later chapters, we will explore hierarchical modeling and transfer learning, which allow pooled models to retain both global structure and local deviations.
