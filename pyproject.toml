@@ -1,0 +1,13 @@
+[project]
+name = "pooling-data-from-multiple-sources-for-time-series"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10.9",
+    "numpy>=2.4.4",
+    "pandas>=3.0.3",
+    "pandas-datareader>=0.10.0",
+    "plotsmith>=0.1.5",
+    "scikit-learn>=1.8.0",
+    "timesmith>=0.1.1",
+]

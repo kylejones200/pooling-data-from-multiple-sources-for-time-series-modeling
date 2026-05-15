@@ -1,4 +1,0 @@
-pandas
-pandas-datareader
-matplotlib
-scikit-learn
