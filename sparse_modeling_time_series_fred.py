@@ -46,14 +46,11 @@ def main() -> None:
     root = Path(__file__).resolve().parent
     img_dir = root / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
-
     df = fetch_fred(list(SERIES_LIST), START_DATE)
     df = df.resample("ME").mean().dropna()
-
     df_lagged = create_lag_features(df, LAGS)
     y = df_lagged[TARGET]
     X = df_lagged.drop(columns=[TARGET])
-
     tscv = TimeSeriesSplit(n_splits=TS_SPLITS)
     model = make_pipeline(
         StandardScaler(),
@@ -63,19 +60,16 @@ def main() -> None:
     pred = model.predict(X)
     mse = mean_squared_error(y, pred)
     print(f"Mean Squared Error (in-sample): {mse:.2f}")
-
     lasso: LassoCV = model.named_steps["lassocv"]
     coef = pd.Series(lasso.coef_, index=X.columns)
     selected = coef[coef != 0]
     print(f"Selected features: {len(selected)} of {len(X.columns)}")
-
     plt.figure(figsize=(10, 4))
     selected.sort_values().plot(kind="barh")
     plt.title("Selected features (non-zero LASSO coefficients)")
     plt.tight_layout()
     plt.savefig(img_dir / "lasso_selected_features.png", dpi=150)
     plt.show()
-
     plt.figure(figsize=(12, 4))
     plt.plot(y.index, y, label="Actual")
     plt.plot(y.index, pred, label="LASSO forecast", alpha=0.7)
