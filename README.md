@@ -11,14 +11,7 @@ When working with multiple independent time series, such as sensor readings from
 
 In this example, we demonstrate how to pool 100 random walk time series into a single model using ARIMA.
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 
